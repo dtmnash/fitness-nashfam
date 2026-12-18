@@ -1,4 +1,5 @@
 import { headers } from "next/headers";
+import { ensureSchema } from "@/db/ensure-schema";
 import { getAuth } from "@/lib/auth";
 import {
   getAuthConfigStatus,
@@ -40,6 +41,7 @@ export async function getAuthorizedSession(): Promise<AuthorizedSession | null> 
     return null;
   }
 
+  await ensureSchema();
   const session = await getAuth().api.getSession({
     headers: await headers(),
   });
@@ -84,6 +86,7 @@ export async function requireAuthorizedSession(): Promise<
     };
   }
 
+  await ensureSchema();
   const session = await getAuth().api.getSession({
     headers: await headers(),
   });

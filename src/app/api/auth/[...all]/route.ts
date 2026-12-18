@@ -1,5 +1,6 @@
 import { toNextJsHandler } from "better-auth/next-js";
 import { NextResponse } from "next/server";
+import { ensureSchema } from "@/db/ensure-schema";
 import { getAuth } from "@/lib/auth";
 import { getAuthConfigStatus } from "@/lib/config";
 
@@ -15,6 +16,7 @@ async function handle(method: "GET" | "POST", request: Request) {
     );
   }
 
+  await ensureSchema();
   const handler = toNextJsHandler(getAuth());
   return handler[method](request);
 }

@@ -60,7 +60,8 @@ export function getAiModelId(): string {
 
 export function hasAiGatewayAuth(): boolean {
   return Boolean(
-    process.env.VERCEL_OIDC_TOKEN?.trim() ||
+    process.env.VERCEL === "1" ||
+      process.env.VERCEL_OIDC_TOKEN?.trim() ||
       process.env.AI_GATEWAY_API_KEY?.trim(),
   );
 }

@@ -1,5 +1,6 @@
 import { and, asc, desc, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import { getDb } from "@/db";
+import { ensureSchema } from "@/db/ensure-schema";
 import {
   allowedEmails,
   dailyGoalLogs,
@@ -144,6 +145,7 @@ function didWorkoutDivergeFromTemplate(
 
 export class PostgresFitnessStore implements FitnessStore {
   async ensureUserInitialized(userId: string): Promise<UserPreferencesRecord> {
+    await ensureSchema();
     const db = getDb();
     let [prefs] = await db
       .select()
@@ -424,6 +426,7 @@ export class PostgresFitnessStore implements FitnessStore {
   }
 
   async deleteMeal(userId: string, mealId: string): Promise<boolean> {
+    await ensureSchema();
     const db = getDb();
     const deleted = await db
       .delete(meals)
@@ -487,6 +490,7 @@ export class PostgresFitnessStore implements FitnessStore {
   }
 
   async deleteGoal(userId: string, goalId: string): Promise<boolean> {
+    await ensureSchema();
     const db = getDb();
     const deleted = await db
       .delete(goalDefinitions)
@@ -617,6 +621,7 @@ export class PostgresFitnessStore implements FitnessStore {
   }
 
   async deleteTemplate(userId: string, templateId: string): Promise<boolean> {
+    await ensureSchema();
     const db = getDb();
     const deleted = await db
       .delete(templates)
@@ -848,6 +853,7 @@ export class PostgresFitnessStore implements FitnessStore {
   }
 
   async deleteWorkout(userId: string, workoutId: string): Promise<boolean> {
+    await ensureSchema();
     const db = getDb();
     const deleted = await db
       .delete(workouts)
@@ -967,6 +973,7 @@ export class PostgresFitnessStore implements FitnessStore {
     if (!normalized) return false;
     if (isAdminEmail(normalized)) return true;
 
+    await ensureSchema();
     const db = getDb();
     const [row] = await db
       .select({ email: allowedEmails.email })
@@ -978,6 +985,7 @@ export class PostgresFitnessStore implements FitnessStore {
   }
 
   async listAllowedEmails(): Promise<AllowedEmailRecord[]> {
+    await ensureSchema();
     const db = getDb();
     const rows = await db
       .select()
@@ -1016,6 +1024,7 @@ export class PostgresFitnessStore implements FitnessStore {
     note: string | null,
     addedByEmail: string,
   ): Promise<AllowedEmailRecord> {
+    await ensureSchema();
     const db = getDb();
     const normalized = normalizeEmail(email);
     const cleanedNote = note?.trim() || null;
@@ -1057,6 +1066,7 @@ export class PostgresFitnessStore implements FitnessStore {
       };
     }
 
+    await ensureSchema();
     const db = getDb();
     const deleted = await db
       .delete(allowedEmails)
