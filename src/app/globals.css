@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #f5f7fa;
+  --bg-card: #ffffff;
+  --bg-elevated: #edf1f6;
+  --border-subtle: #dde3ec;
+  --text-primary: #0f172a;
+  --text-muted: #526075;
+  --accent-emerald: #16a34a;
+  --accent-amber: #d97706;
+  color-scheme: light;
+}
+
+.dark {
+  --bg-canvas: #090b0f;
+  --bg-card: #12161f;
+  --bg-elevated: #1a202c;
+  --border-subtle: #252d3d;
+  --text-primary: #f4f7fb;
+  --text-muted: #93a0b4;
+  --accent-emerald: #22c55e;
+  --accent-amber: #f59e0b;
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
